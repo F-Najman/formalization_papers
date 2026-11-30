@@ -12,6 +12,10 @@ formalized results over Mathlib alone, Palomar metadata (`formalization.yaml`), 
 
 The formalization of the paper on normalizers and modular automorphisms is in a repository of its own,
 [F-Najman/normalizer-lean](https://github.com/F-Najman/normalizer-lean).
+The formalization of Theorem 1.2 of *The ℚ-gonality of X₁(p) is not always attained by a modular unit*
+([arXiv:2611.35699](https://arxiv.org/abs/2611.35699); on Lean v4.37.0-rc1, Mathlib and Tau Ceti) is in the directory
+[`LeanFormalization`](https://github.com/F-Najman/X_1_p_modular_units/tree/main/LeanFormalization) of the paper's
+repository F-Najman/X_1_p_modular_units.
 
 ## License
 
