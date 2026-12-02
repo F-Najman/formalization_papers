@@ -120,7 +120,9 @@ review:
   notes: The library's statements were written by Codex together with the proofs; the statements of the Comparator
     challenge were written by Claude Code, which proved them from the library. Comparator (unsandboxed, 2026-12-02)
     checked that the library proves the 14 statements of Challenge.lean using only propext, Classical.choice and
-    Quot.sound; the kernel replays of the export are reported in the README.
+    Quot.sound. con-leche, con-ron and nanoda accepted its export of the proofs (215,928 declarations), but Lean's
+    default kernel ran out of memory on it, so Comparator has not given its final verdict; leanchecker accepted every
+    module of src/ from the compiled files (see the README).
 alignment:
   namespace: GonalityDelta
   statements:

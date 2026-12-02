@@ -9,7 +9,9 @@ A Lean 4 formalization, with Mathlib and [Tau Ceti](https://github.com/TauCetiPr
   Corollary 4.5 and the gonality of X₁(25n), with `sorry`, over Mathlib and Tau Ceti: 14 theorems in 368 lines,
   together with every definition they use. [Comparator](https://github.com/leanprover/comparator) checks that the
   library proves exactly these statements about exactly these definitions, using only the axioms `propext`,
-  `Classical.choice` and `Quot.sound` (see *Comparator run* below).
+  `Classical.choice` and `Quot.sound`. Here the comparison and the axiom check passed and three other proof checkers
+  accepted the proofs, but Lean's default kernel ran out of memory, so Comparator has not given its final verdict
+  (see *Comparator run* below).
 * The library also proves Theorem 1.2 in characteristic ℓ, Theorem 1.3 b), the other numbered results of
   Sections 3–7 except the general Lemma 4.2, and most of the remarks, with its own definitions in the statements (not
   compared; see *Not included*). [`Audit.lean`](Audit.lean) prints the axioms of 654 declarations: all are
@@ -132,11 +134,14 @@ checkers ("kernels"). Three of them were run on that file in a second invocation
 | con-leche | accepted all 215,928 declarations | 31 seconds (32 workers) |
 | con-ron | accepted all 215,928 declarations | about 10 minutes |
 | nanoda | accepted | about 7 minutes |
-| Lean default kernel (`leanchecker --from-export`) | still running when this was written (44 GB of memory after 20 minutes, growing) | |
+| Lean default kernel (`leanchecker --from-export`) | no verdict: stopped by the out-of-memory killer at the memory limit of the run, 200 GiB | about 3 h 25 min |
 
-The final verdict of Comparator requires Lean's default kernel. On the export of the formalization of
-arXiv:2611.35699 (3.0 GB) it ran out of memory at 310 GB, so it may not finish here either. Lean's own kernel did
-check every declaration while the project was being built, module by module rather than from the single file.
+The final verdict of Comparator requires Lean's default kernel, so Comparator has **not** given its final verdict. On
+the export of the formalization of arXiv:2611.35699 (3.0 GB) the same kernel was stopped at a memory limit of 310 GiB.
+Lean's own kernel did check every declaration when its module was compiled, module by module rather than from the
+single file. In addition, `lake env leanchecker`, which re-checks the declarations of a module from its compiled file
+with Lean's default kernel, accepted all 1,800 modules of `src/` and `Solution.lean` (2 December 2026, ten at a time,
+about 23 minutes; at most 200 seconds for one module).
 
 ## Building and checking
 
@@ -146,7 +151,8 @@ From this directory, with [elan](https://github.com/leanprover/elan) installed:
 lake exe cache get                 # Mathlib's compiled files; Tau Ceti is compiled from source
 lake build                         # about 27,400 jobs
 lake env lean Audit.lean           # axioms of the 14 theorems and of 640 library results
-lake comparator --config comparator.json   # needs bubblewrap (bwrap), see above
+lake env leanchecker PaperMain     # Lean's kernel re-checks one module from its compiled file
+lake comparator --config comparator.json   # needs bubblewrap (bwrap) and over 200 GiB of memory, see above
 ```
 
 Each compiler is capped at 20 GB (`weakLeanArgs` in [`lakefile.toml`](lakefile.toml)). On the workstation, with
