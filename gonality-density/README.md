@@ -117,7 +117,7 @@ Codex's documentation of the formalization were checked against the files, not r
   when `p` and `deg x` are odd; the divisibility of `p² deg x` by `deg x'` stated in the remark is not formalized.
 * **Section 3**: the identification, for `X_Γ` of genus at least 1, of the quotient of `X(N)` over `𝔽̄_ℓ` by `Γ` (the
   reduction of `X_Γ` modulo `ℓ` in Theorem 1.2) with the special fibre of the smooth model is not formalized.
-* 178 further modules of Codex's output (working files and alternative routes) are not included.
+* 168 further modules of Codex's output (working files and alternative routes) are not included.
 
 ## Comparator run
 
