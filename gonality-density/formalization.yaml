@@ -1,0 +1,273 @@
+# Palomar metadata (formalization.yaml v0.4) of this project; see README.md.
+version: v0.4
+project:
+  name: Lower bounds for the gonality and the minimum density degree of modular curves
+  description: 'Formal statements and proofs, in Lean 4 with Mathlib and Tau Ceti, of the results of F. Najman, "Lower
+    bounds for the gonality and the minimum density degree of modular curves": the two-sided bound (1.1) between gonality
+    and minimum density degree, the lower bound for the minimum density degree of a curve with good reduction in terms of
+    Frobenius agreement points (Theorem 1.1), the lower bound (ℓ − 1)D_Γ/(12(ℓ² + 1)) for the complex gonality of X_Γ
+    (Theorem 1.2), the lower bound for the minimum density degree of X₁(N) (Theorem 1.3 a)), sporadic lifts of the points
+    of degree 6 of X₁(37) (Theorem 1.4), infinitely many sporadic j-invariants in the isogeny class of 1225.b2
+    (Theorem 1.5), the bound p² − 1 ≤ 192d (Corollary 4.5) and gon X₁(25n) = D/60; 14 compared theorems, over Mathlib and
+    Tau Ceti. The library also proves Theorem 1.2 in characteristic ℓ, Theorem 1.3 b) and the results of Sections 3–7,
+    in its own terms. No sorry, only the axioms propext, Classical.choice and Quot.sound.'
+  authors:
+  - Filip Najman
+  responsible_maintainers:
+  - Filip Najman
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.AG
+  msc2020:
+  - 11G18
+  - 14H51
+  - 11G05
+  - 14G05
+  - 68V20
+sources:
+- title: Lower bounds for the gonality and the minimum density degree of modular curves
+  authors:
+  - Filip Najman
+  id: hexagon:2611.01082v1
+  type: paper
+  location: https://hexagonmath.org/2611.01082v1
+  relationship: formalizes
+  note: 'Compared by Comparator: equation (1.1), Theorems 1.1, 1.2 (over ℂ), 1.3 a), 1.4 and 1.5, Corollary 4.5 and the
+    equality gon_ℚ X₁(25n) = gon_ℂ X₁(25n) = D₂₅ₙ/60 of the introduction. Formalized, not compared: Theorem 1.2 in
+    characteristic ℓ, Theorem 1.3 b), Lemmas 3.1, 3.2, 3.4, 4.1, 4.3, 7.1, 7.2, 7.3, Corollaries 3.3, 7.4, Theorem 7.5,
+    Propositions 5.1, 7.6 and Remarks 3.5, 3.6, 4.4, 5.2, 6.1, 7.7. Not included: the general Lemma 4.2 (Codex''s version
+    needs a hand-made port of the library NYLL), the divisibility deg x'' | p² deg x in Remark 6.1 (the library proves
+    deg x'' ≤ p² deg x) and the identification of the reduction of X_Γ with the special fibre of its smooth model in
+    Section 3.'
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/tree/0f7badd622bda95ada899548faae284fd15f0cde
+  relationship: builds-on
+  note: The statements use Tau Ceti's fine moduli scheme EllObj.yOne, TauCeti.gonality, the compactified quotients of the
+    upper half plane and their meromorphic functions, TauCeti.Isogeny and the Frobenius of schemes; the proofs use its
+    algebraic geometry, modular curve and function field libraries. A dependency at the pinned commit (Apache-2.0), not
+    copied.
+- id: https://github.com/F-Najman/X_1_p_modular_units/tree/6c6df6d1/LeanFormalization
+  relationship: builds-on
+  note: 54 modules of the formalization of arXiv:2611.35699 (by the same author, Apache-2.0), copied into src/X1191/,
+    unchanged except X1191/Paper63/SupersingularGonality.lean, which imports this library's module instead of copying it.
+status:
+  scope: The results of the introduction except Theorem 1.2 in characteristic ℓ and Theorem 1.3 b), and Corollary 4.5,
+    compared by Comparator; the other numbered results of the paper except the general Lemma 4.2, proved in the library.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    - gpt-6.2-sol
+    framework: Codex (OpenAI)
+    tool_setup: Codex wrote the Lean library (definitions, statements and proofs) in one main session, 2026-11-29 10:12
+      UTC to 2026-12-02 15:31 UTC, with GPT-6.2 Sol (reasoning effort xhigh to ultra) and GPT-6.2 Astra (high to ultra),
+      and many parallel subagents, mostly GPT-6.2 Sol at reasoning effort xhigh; low-effort codex-auto-review sessions
+      ran alongside. It built the modules with its own scripts against the pinned Tau Ceti and Mathlib, ported part of
+      the library NYLL for its Lemma 4.2, and documented the results in Markdown notes.
+    cost:
+      wall_time: about 3.2 days (2026-11-29 10:12 UTC to 2026-12-02 15:31 UTC, from the session log)
+      spend_usd: not tracked
+      hardware: a 32-thread workstation
+    prompting_notes: 'The author''s 57 requests in the main session started with "Could this paper:
+      https://hexagonmath.org/2611.01082v1 be completely formalized? I read that the stacks project has been completely
+      formalized too, so there might also algebro-geometric tools that might be useful, so please try searching for them."
+      and "Can you try formalizing Lemma 3.1 in Lean, then use it to prove that the geometric gonality of X₁(37) in
+      characteristic 2 is at least 12?", continued with requests such as "Can you prove the remaining parts of my gonality
+      bounds paper? Do things parallely.", "Can you prove all of Theorem 1.3?" and "Can you continue", and ended with
+      "Can you check whether we now have a Lean formalization of the whole paper?". Codex chose its statements and wrote
+      them together with the proofs.'
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+    tool_setup: Claude Code collected the modules of Codex's output needed by its documented results into a Lake
+      project (unchanged, with their flat module names), wrote the Comparator challenge (src/PaperStatement.lean with the
+      definitions and statements over Mathlib and Tau Ceti, src/PaperBridge.lean and src/PaperMain.lean with the proofs
+      from the library, Challenge.lean, Solution.lean, comparator.json), the axiom audit, the README and this metadata,
+      and built the project and ran Comparator.
+    cost:
+      wall_time: about four hours (2026-12-02)
+      spend_usd: not tracked
+      hardware: the same workstation
+    prompting_notes: 'The author''s requests: "On this computer there''s a Lean formalization of the paper. Could you
+      please add it to the Github repo, and link to it in the paper itself?" and "Actually, before that can you do the
+      Comparator challange?"'
+  spend_usd: not tracked
+  notes: The author chose the paper and asked for its formalization. The Lean code was written by AI agents, the library
+    by Codex and the statements of the Comparator challenge by Claude Code.
+fidelity:
+  divergences: 'Y₁(N) is the base of Tau Ceti''s universal elliptic curve with a point of exact order N over Spec ℚ
+    (EllObj.yOne), and the results about X₁(N) are stated for every smooth proper geometrically integral curve over ℚ
+    containing Y₁(N) as an open subscheme over ℚ (any two are isomorphic; ExistsX1 shows that one exists). δ(C) is the
+    least positive d with infinitely many closed points of residue degree d (0 if there is none), and gon_k C is
+    TauCeti.gonality of the function field. D_Γ is the index of the image of Γ in PSL₂(ℤ). Theorem 1.2 is compared over ℂ
+    only, for the field of meromorphic functions on Tau Ceti''s compactified quotient of the upper half plane by Γ.
+    Theorem 1.4 is stated for every point of degree 6 of X₁(37) (these are not cusps), with the forgetful map given by its
+    moduli description (IsForget) and its existence shown separately (ExistsForget); ExistsSexticPoint gives the point
+    with j = −9317 and NonCM9317 shows that it is not CM. In Theorem 1.1 the curve is the generic fibre of a smooth proper
+    geometrically integral model over ℤ₍ₚ₎, and the base-changed Frobenius is characterized by its projections (its
+    existence is Theorem11Frobenius). Theorem 1.5 is stated over AlgebraicClosure ℚ, and Corollary 4.5 for number fields
+    inside a common field of characteristic 0. The Challenge imports Mathlib and Tau Ceti and trusts their definitions.'
+review:
+  status: proofs machine-checked
+  reviewers: []
+  notes: The library's statements were written by Codex together with the proofs; the statements of the Comparator
+    challenge were written by Claude Code, which proved them from the library. Comparator (unsandboxed, 2026-12-02)
+    checked that the library proves the 14 statements of Challenge.lean using only propext, Classical.choice and
+    Quot.sound; the kernel replays of the export are reported in the README.
+alignment:
+  namespace: GonalityDelta
+  statements:
+  - source: Equation (1.1)
+    lean: GonalityDelta.equation11
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Equation11)
+  - source: Theorem 1.1
+    lean: GonalityDelta.theorem11
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Theorem11; existence of the Frobenius in GonalityDelta.theorem11Frobenius)
+  - source: Theorem 1.2 over ℂ
+    lean: GonalityDelta.theorem12
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Theorem12; the bound D_Γ/60 in GonalityDelta.theorem12Sixty)
+  - source: Theorem 1.2 in characteristic ℓ
+    lean: Theorem12.theorem12_geometricReduction
+    module: Theorem12GeometricReduction
+    status: proved
+    note: for the quotient of a component of X(M) over the algebraic closure of 𝔽_ℓ by Γ (not compared)
+  - source: Theorem 1.3 a)
+    lean: GonalityDelta.theorem13a
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Theorem13a; X₁(N) exists by GonalityDelta.existsX1)
+  - source: Theorem 1.3 b)
+    lean: Theorem13.theorem13b
+    module: Theorem13
+    status: proved
+    note: on the library's smooth proper model of X_G over ℚ (not compared)
+  - source: Theorem 1.4
+    lean: GonalityDelta.theorem14
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Theorem14, for every point of degree 6 of X₁(37); with existsForget,
+      existsSexticPoint and nonCM9317)
+  - source: Theorem 1.5
+    lean: GonalityDelta.theorem15
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Theorem15)
+  - source: Corollary 4.5
+    lean: GonalityDelta.corollary45
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Corollary45)
+  - source: Introduction after Theorem 1.2 and Remark 3.5, gon X₁(25n)
+    lean: GonalityDelta.gonality25
+    module: PaperMain
+    status: proved
+    note: compared by Comparator (GonalityDelta.Gonality25)
+  - source: Lemma 3.1
+    lean: Paper63.lemma31
+    module: Paper63AgreementGonality
+    status: proved
+    note: not compared
+  - source: Lemma 3.2
+    lean: Paper63.paper63_lemma32
+    module: Paper63Standalone32
+    status: proved
+    note: not compared
+  - source: Corollary 3.3
+    lean: Paper63.corollary33
+    module: Paper63GonalityChain
+    status: proved
+    note: not compared
+  - source: Lemma 3.4
+    lean: Paper63RetainedCanonical.lemma34_fixed_rational_model
+    module: Paper63RetainedCanonicalLemma34
+    status: proved
+    note: not compared
+  - source: Remark 3.6
+    lean: TheoremTwelve.remark36
+    module: SectionThreeRemark36Bounds
+    status: proved
+    note: not compared
+  - source: Lemma 4.1
+    lean: Paper63.paper63_lemma41
+    module: Paper63Standalone41
+    status: proved
+    note: not compared
+  - source: Lemma 4.3
+    lean: Paper63.lemma43_as_stated
+    module: Paper63Standalone43ProjectivityEndpoint
+    status: proved
+    note: not compared
+  - source: Remark 4.4
+    lean: SectionFour.remark44_density
+    module: Remark44Density
+    status: proved
+    note: not compared
+  - source: Proposition 5.1
+    lean: SectionFive.proposition51
+    module: SectionFiveProposition51
+    status: proved
+    note: not compared
+  - source: Remark 5.2
+    lean: SectionFive.remark52_multiples
+    module: SectionFiveRemark52
+    status: proved
+    note: not compared
+  - source: Remark 6.1
+    lean: Remark61.sporadic_j_tower_of_closed_point
+    module: SectionSixRemark61
+    status: proved
+    note: the tower of sporadic points; odd degrees in Remark61.exists_odd_tower_of_closed_point; the divisibility deg x' | p² deg x is not formalized (not compared)
+  - source: Lemma 7.1
+    lean: Paper63.lemma71_as_stated
+    module: Paper63Standalone71
+    status: proved
+    note: not compared
+  - source: Lemma 7.2
+    lean: IgusaPrescribedPairing.existsUnique_component_of_prescribed_weilPairing
+    module: IgusaPrescribedPairing
+    status: proved
+    note: not compared
+  - source: Lemma 7.3
+    lean: IgusaProperTameDescent.lemma_7_3
+    module: IgusaProperTameDescent
+    status: proved
+    note: not compared
+  - source: Corollary 7.4
+    lean: IgusaProperTameDescent.corollary_7_4
+    module: IgusaProperTameDescent
+    status: proved
+    note: not compared
+  - source: Theorem 7.5
+    lean: IgusaAllTame.theorem_7_5
+    module: IgusaAllTameTheorem75
+    status: proved
+    note: not compared
+  - source: Proposition 7.6 a)
+    lean: IgusaAllTame.proposition_7_6_a_all_tame
+    module: IgusaProposition76AllTame
+    status: proved
+    note: not compared
+  - source: Proposition 7.6 b)
+    lean: IgusaAllTame.proposition_7_6_b_all_tame
+    module: IgusaProposition76AllTame
+    status: proved
+    note: not compared
+  - source: Lemma 4.2
+    lean: none
+    module: none
+    status: not-formalized
+    note: Codex's version (Paper63Lemma42) needs a hand-made port of NYLL and is not included
+acknowledgements: Mathlib. Tau Ceti. Comparator (leanprover/comparator). Codex's port of NYLL (not included).

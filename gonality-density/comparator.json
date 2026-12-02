@@ -1,0 +1,26 @@
+{
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "GonalityDelta.equation11",
+        "GonalityDelta.theorem12",
+        "GonalityDelta.theorem12Sixty",
+        "GonalityDelta.theorem13a",
+        "GonalityDelta.existsX1",
+        "GonalityDelta.nonCM9317",
+        "GonalityDelta.theorem11",
+        "GonalityDelta.theorem11Frobenius",
+        "GonalityDelta.existsForget",
+        "GonalityDelta.theorem14",
+        "GonalityDelta.existsSexticPoint",
+        "GonalityDelta.theorem15",
+        "GonalityDelta.gonality25",
+        "GonalityDelta.corollary45"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}
