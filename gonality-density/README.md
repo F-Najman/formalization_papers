@@ -12,12 +12,14 @@ A Lean 4 formalization, with Mathlib and [Tau Ceti](https://github.com/TauCetiPr
   `Classical.choice` and `Quot.sound`. Here the comparison and the axiom check passed and three other proof checkers
   accepted the proofs, but Lean's default kernel ran out of memory, so Comparator has not given its final verdict
   (see *Comparator run* below).
-* The library also proves Theorem 1.2 in characteristic ℓ, Theorem 1.3 b), the other numbered results of
-  Sections 3–7 except the general Lemma 4.2, and most of the remarks, with its own definitions in the statements (not
-  compared; see *Not included*). [`Audit.lean`](Audit.lean) prints the axioms of 654 declarations: all are
-  `propext`, `Classical.choice` and `Quot.sound`.
-* No `sorry`. About 251,000 lines of Lean in 1,742 modules, plus 54 modules of the formalization of
-  [arXiv:2611.35699](https://arxiv.org/abs/2611.35699). Lean v4.37.0-rc1, Mathlib
+* The library also proves Theorem 1.2 in characteristic ℓ, Theorem 1.3 b), all the other numbered results of
+  Sections 3–7 (Lemma 4.2 with part of the library NYLL, see [`nyll/`](nyll)), and the remarks, except the claims
+  listed under *Not included*, with its own definitions in the statements (not compared).
+  [`Audit.lean`](Audit.lean) prints the axioms of 655 declarations: all are `propext`, `Classical.choice` and
+  `Quot.sound`.
+* No `sorry`. About 252,000 lines of Lean in 1,753 modules, plus 54 modules of the formalization of
+  [arXiv:2611.35699](https://arxiv.org/abs/2611.35699) and 1,273 modules (about 458,000 lines) of NYLL, ported to
+  this Lean and Mathlib. Lean v4.37.0-rc1, Mathlib
   `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`, Tau Ceti `0f7badd622bda95ada899548faae284fd15f0cde` (pinned in
   [`lake-manifest.json`](lake-manifest.json)).
 
@@ -26,6 +28,7 @@ and 2 December 2026, at the author's request. The Lake project, the Comparator c
 ([`src/PaperStatement.lean`](src/PaperStatement.lean), [`src/PaperBridge.lean`](src/PaperBridge.lean),
 [`src/PaperMain.lean`](src/PaperMain.lean), `Challenge.lean`, `Solution.lean`), the audit, this README and the Palomar
 metadata ([`formalization.yaml`](formalization.yaml)) were added afterwards with Claude Code (Claude Opus 5.5).
+Lemma 4.2, with Codex's port of NYLL, was added to the project on 6 December 2026.
 
 ## Results
 
@@ -103,21 +106,20 @@ Codex's documentation of the formalization were checked against the files, not r
 | Lemma 7.3, Corollary 7.4 | [`IgusaProperTameDescent.lean`](src/IgusaProperTameDescent.lean), [`IgusaAllTameDescent.lean`](src/IgusaAllTameDescent.lean) |
 | Theorem 7.5 | [`IgusaAllTameTheorem75.lean`](src/IgusaAllTameTheorem75.lean) |
 | Proposition 7.6 | [`IgusaProposition76AllTame.lean`](src/IgusaProposition76AllTame.lean) |
+| Lemma 4.2 | [`Paper63Lemma42.lean`](src/Paper63Lemma42.lean) (`Lemma42.paper63_lemma42`, and `Lemma42.lemma42_dvr` over any DVR with perfect fraction and residue fields), [`Lemma42Arithmetic.lean`](src/Lemma42Arithmetic.lean), [`Lemma42SubvarietyModel.lean`](src/Lemma42SubvarietyModel.lean); it uses the Néron–Ogg–Shafarevich criterion and the relative group laws of NYLL ([`nyll/`](nyll)) |
 | Remark 7.7 | [`IgusaFiveGonality.lean`](src/IgusaFiveGonality.lean), [`IgusaArithmeticAllConstants.lean`](src/IgusaArithmeticAllConstants.lean), [`IgusaPureGonalityAll.lean`](src/IgusaPureGonalityAll.lean), [`IgusaSchweizerAll.lean`](src/IgusaSchweizerAll.lean) |
 
 ### Not included
 
-* **Lemma 4.2 in general.** Codex's statement of it, `Paper63Lemma42`, uses a port of the library
-  [NYLL](https://github.com/n-yamaguchi-0729/NYLL) to this Lean version, made by hand outside a Lake project, so it
-  and the eight modules between it and NYLL (`Lemma42AbelianModels`, `Lemma42Henselian`, `Lemma42ModelNYLL`,
-  `Lemma42NYLLBridge`, `Lemma42NYLLBridgeBaseChange`, `Lemma42NYLLBridgeMarking`, `Lemma42RelativeModels`,
-  `Lemma42SubvarietyModel`) are not included. No other module depends on them; the proofs of Theorems 1.3 and 1.5
-  use their own version of the specialization argument.
 * **Remark 6.1**: the library proves `deg x' ≤ p² deg x` for the first lift, and separately that the degrees are odd
   when `p` and `deg x` are odd; the divisibility of `p² deg x` by `deg x'` stated in the remark is not formalized.
+  The odd degrees in the conclusion of Bourdon–Najman, Proposition 8.1, are proved when `N` has an odd prime factor,
+  or when the elliptic curve has a point of odd prime order over an extension of odd degree; for `N` a power of 2 the
+  cited proof uses a result about ℚ-curves, and this case is open.
 * **Section 3**: the identification, for `X_Γ` of genus at least 1, of the quotient of `X(N)` over `𝔽̄_ℓ` by `Γ` (the
   reduction of `X_Γ` modulo `ℓ` in Theorem 1.2) with the special fibre of the smooth model is not formalized.
-* 168 further modules of Codex's output (working files and alternative routes) are not included.
+* 166 further modules of Codex's output (working files and alternative routes, two of them with `sorry`) are not
+  included.
 
 ## Comparator run
 
@@ -143,14 +145,19 @@ single file. In addition, `lake env leanchecker`, which re-checks the declaratio
 with Lean's default kernel, accepted all 1,800 modules of `src/` and `Solution.lean` (2 December 2026, ten at a time,
 about 23 minutes; at most 200 seconds for one module).
 
+Lemma 4.2 and the modules of `nyll/` were added on 6 December 2026, after this run; the 14 compared theorems do not
+use them. On that day `lake env leanchecker` accepted the 1,285 modules added (the 11 modules of Lemma 4.2,
+`src/GonalityDensity.lean` and the 1,273 modules of `nyll/`; ten at a time, about 14 minutes; at most 180 seconds for
+one module).
+
 ## Building and checking
 
 From this directory, with [elan](https://github.com/leanprover/elan) installed:
 
 ```sh
 lake exe cache get                 # Mathlib's compiled files; Tau Ceti is compiled from source
-lake build                         # about 27,400 jobs
-lake env lean Audit.lean           # axioms of the 14 theorems and of 640 library results
+lake build                         # about 30,100 jobs
+lake env lean Audit.lean           # axioms of the 14 theorems and of 641 library results
 lake env leanchecker PaperMain     # Lean's kernel re-checks one module from its compiled file
 lake comparator --config comparator.json   # needs bubblewrap (bwrap) and over 200 GiB of memory, see above
 ```
@@ -173,7 +180,7 @@ The files of `src/` that come from Codex are unchanged; [`codex-sources.sha256`]
 Challenge.lean            the statements, with the definitions they use (generated)
 Solution.lean             imports src/PaperMain.lean
 comparator.json           the compared theorems
-Audit.lean                #print axioms for 654 declarations (generated)
+Audit.lean                #print axioms for 655 declarations (generated)
 formalization.yaml        Palomar metadata
 codex-sources.sha256      SHA-256 of the files copied from Codex's output
 src/PaperStatement.lean   definitions and statements, over Mathlib and Tau Ceti (copied into Challenge.lean)
@@ -182,6 +189,7 @@ src/PaperMain.lean        proofs of the statements from the library
 src/GonalityDensity.lean  imports every documented result of the library
 src/*.lean                the library, written by Codex (flat module names, see below)
 src/X1191/                54 modules of the formalization of arXiv:2611.35699
+nyll/                     1,273 modules of NYLL, ported to this Lean and Mathlib (see nyll/README.md)
 scripts/                  make_challenge.py, make_audit.py
 ```
 
@@ -200,6 +208,9 @@ is copied from [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) (the Stac
 `src/DensityCubeCechLinear.lean`, `src/DensityCubeProductCech.lean` and `src/DensityMordellLangNumericalPolynomial.lean`
 say that they are ports from AxiomMath/Stacks, that of `src/Theorem13RepresentableAut.lean` that it comes from
 [AINTLIB](https://github.com/CBirkbeck/AINTLIB), and that of `src/DensityPicardGrauert.lean` that it comes from Tau Ceti.
+The 1,273 modules in [`nyll/`](nyll) are from [NYLL](https://github.com/n-yamaguchi-0729/NYLL) at
+`85d94d1c4ede2fc5ccd78348876dd22a290185e8`, with Codex's patch for this Mathlib; [`nyll/README.md`](nyll/README.md)
+describes the patch, and NYLL's `LICENSE` and `NOTICE` are in that directory.
 
 ## License
 

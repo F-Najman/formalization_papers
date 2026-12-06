@@ -1,4 +1,5 @@
-# SHA-256 of the files of src/ copied unchanged from Codex's output, at the time of copying (2 December 2026).
+# SHA-256 of the files of src/ copied unchanged from Codex's output, at the time of copying (2 December 2026; the
+# last 11, for Lemma 4.2, on 6 December 2026, from the same output, unchanged since 2 December).
 # Check from src/ with: grep -v '^#' ../codex-sources.sha256 | sha256sum -c
 6259a8683dd3372a18b32fc3d425b04680fafc0f4cb18b449a5c43a09d92546d  AffineReductionSections.lean
 89353f8ce6d9bcd1ae9793919654bd50d0b6cd99230084ca73839f5d95f7d1b3  DensityAbelActualFibres.lean
@@ -1742,3 +1743,14 @@ b1c02939643de632c2e2c7a3e23678ae21f3ff3012e12cd0d1fd2bfd5b0e9f33  Theorem15Disti
 1ccb818cc22704ce9359145a803cf3bbaf557bab75eddf8fb6be61356cc7f989  TwoPowerIsogenyOrbit.lean
 cd009dcf69d8e75497763066ccd7367bf645d7dded7dcaf7b2316f5908cc15a7  XOne37SexticPoint.lean
 d866a329500648998a592b088c63c64cc8588fbe64305672aaf22ee6aec54b2d  YOneGeometricJFiber.lean
+5df61dfa0eb4d9ad5529fee29b62ce099120b37536f4d4854aa736c6429738c4  Lemma42AbelianModels.lean
+1439c5fdaaa22b71ff9e6303ed19f0981ad95a9e975683eb36126a396f244f7f  Lemma42Arithmetic.lean
+4ead4b536677ab38c1a5452afe8c5c7e3d9b1949bae667f3ffde35c185ceb106  Lemma42ArithmeticResidue.lean
+e8dd50d619109eed78b0dc6c48d135faac6e693bc3d6806eeda3b5b790c7af7b  Lemma42Henselian.lean
+d75b3a3cad97e9dbfe6f376d83c98633ca316f84066a34571e400cdf1340c492  Lemma42ModelNYLL.lean
+d1e95e5678a105e1e5537fc66211fd932b2efffc205fe682c665ebaead7dbe5b  Lemma42NYLLBridge.lean
+237cfb953f29a2233320c23173175cbc2364b7532e1d5e6910b5d2f55aced664  Lemma42NYLLBridgeBaseChange.lean
+88ebea74185f7b090b96d61cbb683168ceafcf244b03ce386e1ccdf911773ebd  Lemma42NYLLBridgeMarking.lean
+f8b711f4988f87ebd79ad79a72e6e3721e77e92e182dcd45387f465142612c62  Lemma42RelativeModels.lean
+259c35f0d7a9f00a4a6199c92dd0093b6a6d90efbfe512ccda30111bf6b556ba  Lemma42SubvarietyModel.lean
+c5d15c68b45d4baf6fe172d03edaa50501f4e844c3f8cf3182e381fc48f93dc3  Paper63Lemma42.lean

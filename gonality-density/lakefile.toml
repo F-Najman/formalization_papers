@@ -1762,6 +1762,18 @@ roots = [
   "TwoPowerIsogenyOrbit",
   "XOne37SexticPoint",
   "YOneGeometricJFiber",
+  # Lemma 4.2 (added 2026-12-06): Paper63Lemma42 and the modules it needs that were not included before
+  "Lemma42AbelianModels",
+  "Lemma42Arithmetic",
+  "Lemma42ArithmeticResidue",
+  "Lemma42Henselian",
+  "Lemma42ModelNYLL",
+  "Lemma42NYLLBridge",
+  "Lemma42NYLLBridgeBaseChange",
+  "Lemma42NYLLBridgeMarking",
+  "Lemma42RelativeModels",
+  "Lemma42SubvarietyModel",
+  "Paper63Lemma42",
 ]
 
 # Modules of the formalization of arXiv:2611.35699 (F-Najman/X_1_p_modular_units,
@@ -1776,3 +1788,12 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+# Codex's Lemma 4.2 (Paper63Lemma42) uses part of the library NYLL
+# (https://github.com/n-yamaguchi-0729/NYLL, Apache-2.0) at revision 85d94d1c, with Codex's patch
+# for Mathlib 31ce06e applied: the 1,273 modules it needs are in nyll/ (see nyll/README.md).
+[[lean_lib]]
+name = "Nyll"
+srcDir = "nyll"
+globs = ["Nyll.+"]
+leanOptions = { autoImplicit = false }

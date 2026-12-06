@@ -36,11 +36,10 @@ sources:
   relationship: formalizes
   note: 'Compared by Comparator: equation (1.1), Theorems 1.1, 1.2 (over ℂ), 1.3 a), 1.4 and 1.5, Corollary 4.5 and the
     equality gon_ℚ X₁(25n) = gon_ℂ X₁(25n) = D₂₅ₙ/60 of the introduction. Formalized, not compared: Theorem 1.2 in
-    characteristic ℓ, Theorem 1.3 b), Lemmas 3.1, 3.2, 3.4, 4.1, 4.3, 7.1, 7.2, 7.3, Corollaries 3.3, 7.4, Theorem 7.5,
-    Propositions 5.1, 7.6 and Remarks 3.5, 3.6, 4.4, 5.2, 6.1, 7.7. Not included: the general Lemma 4.2 (Codex''s version
-    needs a hand-made port of the library NYLL), the divisibility deg x'' | p² deg x in Remark 6.1 (the library proves
-    deg x'' ≤ p² deg x) and the identification of the reduction of X_Γ with the special fibre of its smooth model in
-    Section 3.'
+    characteristic ℓ, Theorem 1.3 b), Lemmas 3.1, 3.2, 3.4, 4.1, 4.2, 4.3, 7.1, 7.2, 7.3, Corollaries 3.3, 7.4, Theorem
+    7.5, Propositions 5.1, 7.6 and Remarks 3.5, 3.6, 4.4, 5.2, 6.1, 7.7. Not included: the divisibility deg x'' | p² deg x
+    in Remark 6.1 (the library proves deg x'' ≤ p² deg x), the odd degrees in Remark 6.1 when N is a power of 2, and
+    the identification of the reduction of X_Γ with the special fibre of its smooth model in Section 3.'
 related_formalizations:
 - id: https://github.com/TauCetiProject/TauCeti/tree/0f7badd622bda95ada899548faae284fd15f0cde
   relationship: builds-on
@@ -52,9 +51,14 @@ related_formalizations:
   relationship: builds-on
   note: 54 modules of the formalization of arXiv:2611.35699 (by the same author, Apache-2.0), copied into src/X1191/,
     unchanged except X1191/Paper63/SupersingularGonality.lean, which imports this library's module instead of copying it.
+- id: https://github.com/n-yamaguchi-0729/NYLL/tree/85d94d1c4ede2fc5ccd78348876dd22a290185e8
+  relationship: builds-on
+  note: The 1,273 modules of NYLL that Lemma 4.2 needs (abelian varieties, Néron–Ogg–Shafarevich, relative group
+    laws), copied into nyll/ with Codex's patch for Mathlib 31ce06e (renamed declarations and three Mathlib lemma
+    names; see nyll/README.md). Apache-2.0; NYLL's LICENSE and NOTICE are in nyll/.
 status:
   scope: The results of the introduction except Theorem 1.2 in characteristic ℓ and Theorem 1.3 b), and Corollary 4.5,
-    compared by Comparator; the other numbered results of the paper except the general Lemma 4.2, proved in the library.
+    compared by Comparator; the other numbered results of the paper, proved in the library.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -122,7 +126,8 @@ review:
     checked that the library proves the 14 statements of Challenge.lean using only propext, Classical.choice and
     Quot.sound. con-leche, con-ron and nanoda accepted its export of the proofs (215,928 declarations), but Lean's
     default kernel ran out of memory on it, so Comparator has not given its final verdict; leanchecker accepted every
-    module of src/ from the compiled files (see the README).
+    module of src/ and nyll/ from the compiled files (see the README). Lemma 4.2 and nyll/ were added on 2026-12-06,
+    after the Comparator run; the compared theorems do not use them.
 alignment:
   namespace: GonalityDelta
   statements:
@@ -268,8 +273,8 @@ alignment:
     status: proved
     note: not compared
   - source: Lemma 4.2
-    lean: none
-    module: none
-    status: not-formalized
-    note: Codex's version (Paper63Lemma42) needs a hand-made port of NYLL and is not included
-acknowledgements: Mathlib. Tau Ceti. Comparator (leanprover/comparator). Codex's port of NYLL (not included).
+    lean: Lemma42.paper63_lemma42
+    module: Paper63Lemma42
+    status: proved
+    note: not compared; uses part of NYLL (nyll/), added 2026-12-06
+acknowledgements: Mathlib. Tau Ceti. NYLL (Naganori Yamaguchi). Comparator (leanprover/comparator).
